@@ -1,0 +1,340 @@
+PhishGaurd
+-“Think before you click? PhishGuard already did.”
+Problem: Users fall for phishing links frequently.
+Goal: Create a browser extension that detects phishing URLs using AIbased classification.
+Expected Solution: Model analyzes URLs and gives safety score.
+Tech Stack: Python ML + Chrome Extension API.
+ SOLUTION PhishGaurd
+-“Think before you click? PhishGuard already did.”
+PhishGuard AI is a cutting-edge phishing detection system combining machine learning with a modern Chrome extension. Trained on 1 million+ real phishing URLs, it achieves 99.41% accuracy while providing real-time protection with zero user interaction required.
+FEATURES:
+1. AI-Powered URL Classifier (Local, Offline & Blazing Fast)
+
+On-Device Model Pipeline
+URL is processed through char-level embeddings, fed into a lightweight CNN/LSTM hybrid, and enriched with fast heuristic signals:
+
+Extracted Intelligence Signals:
+
+Ratio of special/obfuscated characters
+
+Suspicious or rare TLD detection
+
+Deep subdomain patterns (phishing-style nesting)
+
+Brand-name similarity using edit-distance matching
+
+Domain age from locally cached WHOIS snapshots
+
+HTTPS/Certificate sanity checks
+
+Instant blacklist lookup (local signatures)
+
+Model Stack:
+
+Logistic Regression / Random Forest for quick baselines
+
+Distilled BERT for URL text — small, sharp, and highly accurate
+
+Quantized ONNX model optimized for ultra-low latency
+
+All bundled directly inside the Chrome extension, giving you:
+
+Offline inference
+
+Zero API calls
+
+Instant scoring
+
+Final Output:
+A clean Safety Score (0–100) with a Confidence Level (%), calculated in milliseconds.
+
+This setup hits the perfect balance of speed, intelligence, and privacy — literally detecting scams before the user even realizes they clicked something sketchy.
+
+
+2. Browser Extension Integration (Instant, Real-Time Detection)
+
+The extension fires the model the moment a user interacts with anything link-related:
+
+Hovering a link
+
+Clicking a link
+
+Loading a webpage
+
+Detection is instant, silent, and frictionless.
+
+Popup Indicators:
+
+🟢 Safe — clean link, low risk
+
+🟡 Suspicious — warning, proceed carefully
+
+🔴 Phishing Detected — dangerous, block recommended
+
+Core Features:
+
+Auto-Block Mode: instantly stops red-flag URLs
+
+Hover Preview: see the safety score before even clicking
+
+<10 ms latency: feels native, zero lag
+
+Smooth UI: lightweight, no visual clutter, no browser slowdown
+
+This turns the browser into a real-time security shield — always watching, never annoying.
+
+
+
+
+3. Real-Time Warning Banner
+
+A small strip at top of webpage:
+
+⚠️ Suspicious Page Detected — Proceed with Caution
+
+Options:
+
+Proceed Anyway
+
+Block & Go Back
+
+Report Phishing
+
+Looks professional af.
+
+⚡ ADVANCED FEATURES (THIS WINS THE HACKATHON)
+
+Everything below is engineered to impress industry judges, security experts, and ML professionals.
+
+🔥 1. PhishGuard Explainable AI (X-AI Panel)
+
+Users can click “Why?” and see:
+
+“Domain registered 2 days ago.”
+
+“Contains misspelled brand name (paypaI.com ≠ paypal.com).”
+
+“Unusual number of encoded parameters.”
+
+“SSL certificate invalid.”
+
+“Matches phishing URL patterns.”
+
+This is not optional — THIS is what judges love.
+
+🔥 2. WHOIS, VirusTotal & Hybrid Scoring
+
+Blend:
+
+ML Score + WHOIS Score + VirusTotal Score + Blacklist Score → Final MetaScore (0–100)
+
+This becomes insanely accurate.
+
+🔥 3. Context-Aware HTML Scanner (Fake Login Detector)
+
+This is where you kill all competition:
+
+Detects login forms pretending to be Gmail, PayPal, Amazon etc.
+
+Uses:
+
+DOM scanning
+
+Login form heuristics
+
+Logo detection (image hashing)
+
+Font matching
+
+Hidden iFrames
+
+If the page “looks like” another brand → instant red alert.
+
+No one in hackathon will do this. Trust me.
+
+🔥 4. Multi-Modal Visual AI (Optional Cloud Feature)
+
+Not required but cool to pitch:
+
+Backend takes a screenshot of the webpage (server-side), runs:
+
+Image embeddings
+
+Logo matching
+
+Layout similarity against templates
+
+This detects perfect clones, even when URL is clean.
+
+Judges go CRAZY for this feature.
+
+🔥 5. Offline Detection (Model inside Extension)
+
+Model shipped inside extension:
+
+-No internet = still detects alerts
+-Great for:
+
+Schools
+
+Enterprises
+
+Privacy fans
+
+Huge bonus point.
+
+🔥 6. User Reporting System (Crowdsourced Intelligence)
+
+Users can:
+
+➡️ Report phishing
+➡️ View community score
+➡️ Improve model over time
+
+This gives the vibe of a full security ecosystem, not just a tool.
+
+🔥 7. Dashboard Analytics Portal (Optional but amazing)
+
+You can show:
+
+Daily phishing attempts blocked
+
+Top risky domains
+
+Your browsing risk score
+
+Map of phishing hotspots
+
+Looks like a startup-grade security product.
+
+🔥 8. Privacy-First Architecture
+
+You say loudly:
+
+No browsing history stored
+
+No URLs uploaded
+
+All ML runs locally
+
+External APIs are  + anonymized   implement this too
+
+🎨 UI / UX Upgrades (Must Implement)
+Popup UI:
+
+Smooth animations
+dark bluish theme  with toggle button changing theme
+
+Circular safety score gauge
+report 
+
+Icons + emojis
+
+Light/Dark modes
+
+“Learn More About Phishing Safety” (small article inside the extension)
+
+Professional vibe + judge-friendly.
+
+
+
+
+
+🔥 2. AI-Powered Domain Trust Score
+
+Show a score over time:
+
+90 (Trusted)
+
+40 (Low Reputation)
+
+10 (High Risk)
+
+Reputation-based scoring kills phishing scams early.
+some genz alerts and remainders tyupe
+
+🔥 3. Comparison With Existing Tools
+
+Do a demo:
+
+Your extension catches a phishing page that Google Safe Browsing misses.
+
+Judges instantly understand your value.  most important add thiss
+
+🚀 Merged Tech Stack (Perfect Fit)
+ML Model:
+
+Python
+
+Scikit-learn
+
+TensorFlow / PyTorch
+
+ONNX (for browser inference)
+
+Chrome Extension:
+
+JavaScript
+
+Manifest V3
+
+Background + Content scripts
+
+React
+
+Backend :
+
+FastAPI
+
+Screenshot service
+Layer Tech
+ ML Python, Scikit-learn / TensorFlow, ONNX
+ Extension JavaScript, Manifest V3, Chrome APIs
+ UI HTML, CSS, Glassmorphism, SVG Animations
+ Optional Backend FastAPI, WHOIS, VirusTotal
+ Tools VSCode, Postman, Git, Figm
+
+WHOIS. api use eit .. trained the model by your own also it is working wtihout user has sto do naything right? cuz i want it directly checks if its safe or not also addede a readme right to show all tech used and hwo to run chrome extension also use prorpe;y Chrome Extension with Manifest V3 that intercepts and analyzes URLs in real-time before page loads
+Local AI-based URL classifier analyzing domain age, suspicious patterns, TLD reputation, and brand similarity with instant safety scores (0-100)
+Auto-block engine that silently kills phishing links with subtle toast notifications and smooth animations
+Explainable AI panel showing why URLs are flagged (recent registration, typosquatting, suspicious patterns) with visual indicators
+Context-aware HTML scanner detecting fake login forms for Gmail, PayPal, Amazon with DOM analysis and logo detection
+Extension popup with animated circular safety gauge, live browsing protection stats, and light/dark mode toggle
+Gen Z-optimized UI with gradient accents, micro-interactions, glassmorphism effects, and minimal-yet-bold design languagemake it unique like nno one else can ever done keep the logo design ui ux creative make alerts genz attractive dont over do it keep it winning style start
+User reporting system for crowdsourced phishing intelligence with community trust scoresAI-powered Chrome Extension (Manifest V3) with zero-click phishing protection, real-time URL interception, local ML classifier, explainable AI, and Gen Z-optimized UI with glassmorphism design
+Database persistence - Reports/scores currently in-memory (lost on restart)
+ Analytics data storage - No historical tracking
+ WHOIS/VirusTotal integration - Only heuristics currently
+ Advanced analytics dashboard - Not implemented
+ Community voting system - Basic reporting only
+ QR code detection - Not implemented
+ JavaScript redirect detection -  addd this also
+and shortcut key should be alt+z to open the pop up and if it automatically blocks the url the proceed anyways button should work and explainable ai should also be functionalbe in both why safe and why not safe i have attached the lgogo https://github.com/Phishing-Database/Phishing.Database.git git hub link for data sets refrences create an extension and a toggle button for it it should direclty check sites as soon as the user visits any and it should block all malicious sites present and add more features into it as u like it should work propely and make sure u use evrything proeprly if u can add animations that would look better some 3d maynbe and also remeber it for saving ppl from phisng so main fouc is safety 🔹
+Zero-Click Protection
+Auto scans every URL,
+blocks threats before page
+loads
+🔹
+AI Classifier
+Offline ML model scoring
+URLs
+🔹
+Explainable AI Panel
+Shows reasons like “new
+domain”, “brand typo”, “no
+HTTPS”
+🔹
+User Reporting System
+Auto scans every URL,
+blocks threats before page
+loads
+🔹
+Fake Login Detector
+Identifies
+Gmail/PayPal/Amazon
+login clones via DOM + logo
+checks
+🔹
+Safety score
+0-100
+create the chrome extension
