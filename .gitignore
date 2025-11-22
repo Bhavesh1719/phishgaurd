@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.pkl
+*.onnx
+.DS_Store
+.cache/
+.local/
+*.log
+.env
+.vscode/
+__pycache__/
+*.pyc
+.pytest_cache/
+coverage/
+.idea/
