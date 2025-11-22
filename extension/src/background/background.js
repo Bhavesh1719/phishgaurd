@@ -235,14 +235,21 @@ class PhishGuardClassifier {
       const urlObj = new URL(url);
       const domain = urlObj.hostname;
       
+      let mlScore = heuristicScore;
+      if (mlInference && mlInference.isReady()) {
+        const mlResult = await mlInference.predict(url);
+        mlScore = mlResult.score;
+      }
+      
       const whoisScore = await this.getWhoisScore(domain);
       const vtScore = await this.getVirusTotalScore(url);
+      const safeBrowsingScore = await this.getGoogleSafeBrowsingScore(url);
 
-      const mlScore = heuristicScore;
       const metaScore = Math.round(
-        mlScore * 0.40 +
-        whoisScore * 0.30 +
-        vtScore * 0.30
+        mlScore * 0.30 +
+        whoisScore * 0.25 +
+        vtScore * 0.25 +
+        safeBrowsingScore * 0.20
       );
 
       const typoCheck = this.checkBrandTyposquatting(domain);
@@ -252,6 +259,7 @@ class PhishGuardClassifier {
         mlScore,
         whoisScore,
         vtScore,
+        safeBrowsingScore,
         features,
         typoCheck,
         reasons: this.generateReasons(metaScore, features, typoCheck, whoisScore)
@@ -261,11 +269,57 @@ class PhishGuardClassifier {
         score: 50,
         mlScore: heuristicScore,
         whoisScore: 50,
-        vtScore: 50,
+        vtScore: 75,
+        safeBrowsingScore: 75,
         features,
         typoCheck: { isTyposquatting: false },
         reasons: []
       };
+    }
+  }
+
+  async getGoogleSafeBrowsingScore(url) {
+    try {
+      const { apiKeys } = await chrome.storage.local.get(['apiKeys']);
+      
+      if (!apiKeys || !apiKeys.googleSafeBrowsingApiKey) {
+        return 75;
+      }
+
+      const cached = await chrome.storage.local.get([`gsb_${url}`]);
+      if (cached[`gsb_${url}`]) {
+        return cached[`gsb_${url}`];
+      }
+
+      const apiKey = apiKeys.googleSafeBrowsingApiKey;
+      const response = await fetch(
+        `https://safebrowsing.googleapis.com/v4/threatMatches:find?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            client: {
+              clientId: 'phishguard',
+              clientVersion: '1.0.0'
+            },
+            threatInfo: {
+              threatTypes: ['MALWARE', 'SOCIAL_ENGINEERING', 'UNWANTED_SOFTWARE', 'POTENTIALLY_HARMFUL_APPLICATION'],
+              platformTypes: ['ANY_PLATFORM'],
+              threatEntryTypes: ['URL'],
+              threatEntries: [{ url }]
+            }
+          })
+        }
+      );
+
+      const data = await response.json();
+      const score = (data.matches && data.matches.length > 0) ? 0 : 100;
+      
+      await chrome.storage.local.set({ [`gsb_${url}`]: score });
+      return score;
+    } catch (e) {
+      console.warn('Google Safe Browsing API call failed', e);
+      return 75;
     }
   }
 
