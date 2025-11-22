@@ -125,6 +125,14 @@ class PhishGuardClassifier {
         return cached[`whois_${domain}`];
       }
 
+      const { apiKeys } = await chrome.storage.local.get(['apiKeys']);
+      
+      if (apiKeys && apiKeys.whoisApiKey) {
+        const score = await this.fetchWhoisScore(domain, apiKeys.whoisApiKey);
+        await chrome.storage.local.set({ [`whois_${domain}`]: score });
+        return score;
+      }
+
       const domainParts = domain.split('.');
       if (domainParts.length < 2) return 50;
 
@@ -138,6 +146,27 @@ class PhishGuardClassifier {
     }
   }
 
+  async fetchWhoisScore(domain, apiKey) {
+    try {
+      const response = await fetch(`https://www.whoisxmlapi.com/whoisserver/WhoisService?apiKey=${apiKey}&domainName=${domain}&outputFormat=JSON`);
+      const data = await response.json();
+      
+      if (data.WhoisRecord && data.WhoisRecord.createdDate) {
+        const createdDate = new Date(data.WhoisRecord.createdDate);
+        const ageInDays = (Date.now() - createdDate) / (1000 * 60 * 60 * 24);
+        
+        if (ageInDays < 7) return 20;
+        if (ageInDays < 30) return 40;
+        if (ageInDays < 180) return 60;
+        return 80;
+      }
+      return 50;
+    } catch (e) {
+      console.warn('WHOIS API call failed, using heuristics', e);
+      return 50;
+    }
+  }
+
   async getVirusTotalScore(url) {
     try {
       const urlHash = await this.hashUrl(url);
@@ -146,10 +175,42 @@ class PhishGuardClassifier {
         return cached[`vt_${urlHash}`];
       }
 
+      const { apiKeys } = await chrome.storage.local.get(['apiKeys']);
+      
+      if (apiKeys && apiKeys.virusTotalApiKey) {
+        const score = await this.fetchVirusTotalScore(url, apiKeys.virusTotalApiKey);
+        await chrome.storage.local.set({ [`vt_${urlHash}`]: score });
+        return score;
+      }
+
       let score = 75;
       await chrome.storage.local.set({ [`vt_${urlHash}`]: score });
       return score;
     } catch (e) {
+      return 75;
+    }
+  }
+
+  async fetchVirusTotalScore(url, apiKey) {
+    try {
+      const urlId = btoa(url).replace(/=/g, '');
+      const response = await fetch(`https://www.virustotal.com/api/v3/urls/${urlId}`, {
+        headers: { 'x-apikey': apiKey }
+      });
+      const data = await response.json();
+      
+      if (data.data && data.data.attributes && data.data.attributes.last_analysis_stats) {
+        const stats = data.data.attributes.last_analysis_stats;
+        const malicious = stats.malicious || 0;
+        const total = Object.values(stats).reduce((a, b) => a + b, 0);
+        
+        if (total === 0) return 75;
+        const cleanRatio = 1 - (malicious / total);
+        return Math.round(cleanRatio * 100);
+      }
+      return 75;
+    } catch (e) {
+      console.warn('VirusTotal API call failed, using heuristics', e);
       return 75;
     }
   }
