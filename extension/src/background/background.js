@@ -1,6 +1,10 @@
 const SAFE_THRESHOLD = 70;
 const SUSPICIOUS_THRESHOLD = 40;
 
+import { MLInference } from './ml-inference.js';
+const mlInference = new MLInference();
+mlInference.initialize();
+
 class PhishGuardClassifier {
   constructor() {
     this.blockedUrls = new Set();

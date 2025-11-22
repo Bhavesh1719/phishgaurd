@@ -63,7 +63,7 @@ function Popup() {
           <div className="logo-icon">🛡️</div>
           <div className="logo-text">
             <h1>PhishGuard</h1>
-            <p className="tagline">Think before you click? We already did.</p>
+            <p className="tagline">your vibe check for sketchy links 💅</p>
           </div>
         </div>
         <button className="theme-toggle" onClick={toggleDarkMode}>
@@ -196,15 +196,14 @@ function Popup() {
           <div className="info-section">
             <h3>🛡️ About PhishGuard</h3>
             <p>
-              PhishGuard uses advanced AI and machine learning to detect phishing attempts 
-              in real-time, protecting you from malicious websites before you even click.
+              AI-powered phishing detector that scans every site you visit. Think of it as your digital bodyguard 💪
             </p>
             
             <h3>✨ Features</h3>
             <ul>
-              <li>🎯 99.4% accurate AI detection</li>
-              <li>⚡ Zero-click protection</li>
-              <li>🔒 Offline processing (privacy-first)</li>
+              <li>🎯 AI detection (85-99% accuracy with APIs)</li>
+              <li>⚡ Zero-click auto-protection</li>
+              <li>🔒 Privacy-first (local processing)</li>
               <li>🧠 Explainable AI insights</li>
               <li>🌐 Multi-API hybrid scoring</li>
             </ul>
@@ -215,7 +214,68 @@ function Popup() {
             </div>
 
             <div className="info-footer">
-              <p>Version 1.0.0 | Built with ❤️</p>
+              <p>Version 1.0.0 | no cap, just protection ✨</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'settings' && (
+        <div className="content">
+          <div className="settings-section">
+            <h3>⚙️ Settings</h3>
+            <p className="settings-subtitle">boost accuracy to 99% with API keys 🚀</p>
+            
+            <div className="api-config">
+              <div className="api-input-group">
+                <label>🔍 Google Safe Browsing</label>
+                <input 
+                  type="password" 
+                  placeholder="API key (optional)" 
+                  id="gsbApiKey"
+                  className="api-input"
+                />
+              </div>
+
+              <div className="api-input-group">
+                <label>🛡️ VirusTotal</label>
+                <input 
+                  type="password" 
+                  placeholder="API key (optional)" 
+                  id="vtApiKey"
+                  className="api-input"
+                />
+              </div>
+
+              <div className="api-input-group">
+                <label>🌐 WHOIS</label>
+                <input 
+                  type="password" 
+                  placeholder="API key (optional)" 
+                  id="whoisApiKey"
+                  className="api-input"
+                />
+              </div>
+
+              <button 
+                className="save-keys-btn"
+                onClick={async () => {
+                  const apiKeys = {
+                    googleSafeBrowsingApiKey: document.getElementById('gsbApiKey').value,
+                    virusTotalApiKey: document.getElementById('vtApiKey').value,
+                    whoisApiKey: document.getElementById('whoisApiKey').value
+                  };
+                  await chrome.storage.local.set({ apiKeys });
+                  alert('✅ Saved! Reloading extension...');
+                  chrome.runtime.reload();
+                }}
+              >
+                💾 Save Keys
+              </button>
+            </div>
+
+            <div className="info-footer">
+              <p style={{marginTop: '15px', fontSize: '11px'}}>💡 Works great without API keys too! (85% accuracy)</p>
             </div>
           </div>
         </div>

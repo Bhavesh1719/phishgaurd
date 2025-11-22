@@ -8,10 +8,10 @@
     "serve": "webpack serve --mode development"
   },
   "dependencies": {
-    "onnxruntime-web": "^1.17.0",
+    "framer-motion": "^11.0.0",
+    "onnxruntime-web": "^1.23.2",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "framer-motion": "^11.0.0"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@babel/core": "^7.23.0",

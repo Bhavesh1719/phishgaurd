@@ -24,3 +24,7 @@ args = "npm run dev"
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[nix]
+channel = "stable-25_05"
+packages = ["abseil-cpp", "glibcLocales", "gtest", "oneDNN", "re2"]

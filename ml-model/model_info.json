@@ -1,0 +1,8 @@
+{
+  "rf_accuracy": 1.0,
+  "gb_accuracy": 1.0,
+  "ensemble_accuracy": 1.0,
+  "num_features": 15,
+  "training_samples": 48,
+  "test_samples": 12
+}
